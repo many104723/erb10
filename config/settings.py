@@ -44,6 +44,8 @@ DJANGO_APPS = [
 
 LOCAL_APPS =[
     "pages.apps.PagesConfig",
+    "chefs.apps.ChefsConfig",
+    "listings.apps.ListingsConfig",
 ]
 
 THIRD_PARTY_APPS = []
