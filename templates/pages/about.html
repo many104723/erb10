@@ -1,8 +1,7 @@
-  {% extends "base.html" %}
-  {% block content %}
-  {% load static %}
-
-  <!-- Showcase -->
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<!-- Showcase -->
     <section id="showcase-inner" class="py-5 text-white">
       <div class="container">
         <div class="row text-center">
@@ -19,12 +18,12 @@
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item">
+              {% comment %} index {% endcomment %}
               <a href={% url "pages:index" %} class="text-danger"><i class="fas fa-home"></i> Home</a>
-
             </li>
             <li class="breadcrumb-item active">About</li>
           </ol>
-        </nav>  
+        </nav>
       </div>
     </section>
     <!-- about -->
@@ -36,16 +35,16 @@
             <p class="lead mb-4">
               Food Agent brings together restaurant discovery, curated recommendations, and neighborhood favorites in one place.
             </p>
-            <img src="{% static 'img/about.jpg' %}" alt="Restaurant discovery" class="img-fluid mb-4" />
-
+            {% comment %} about {% endcomment %}
+            <img src={% static "img/about.jpg" %} alt="Restaurant discovery" class="img-fluid mb-4" />
             <p class="mb-0">
               Whether you are looking for a casual bite, a fine dining experience, or a quick delivery option, Food Agent makes it easy to browse restaurants by district, cuisine, price, and availability.
             </p>
           </div>
           <div class="col-md-4 mt-4 mt-md-0">
             <div class="card shadow-sm">
-              <img class="card-img-top" src="{% static 'img/staffs/kyle.jpg' %}" alt="Food curator" />
-              {% comment %} img {% endcomment%}
+              {% comment %} kyle {% endcomment %}
+              <img class="card-img-top" src="assets/img/staffs/kyle.jpg" alt="Food curator" />
               <div class="card-body">
                 <h5 class="card-title mb-2">Featured Curator</h5>
                 <h6 class="text-danger mb-3">Kyle Chan</h6>
@@ -63,8 +62,8 @@
       <h2 class="display-4">We Work For Your Taste</h2>
       <h4>From local gems to trending dining spots, we make restaurant discovery simple and enjoyable.</h4>
       <hr />
+      {% comment %} listings {% endcomment %}
       <a href="listings.html" class="btn btn-danger text-white btn-lg">View Featured Restaurants</a>
-      {% comment %} list {% endcomment%}
     </section>
     <!-- team -->
     <section id="team" class="py-5">
@@ -72,9 +71,8 @@
         <h2 class="text-center">Our Food Team</h2>
         <div class="row text-center">
           <div class="col-md-4">
+            {% comment %} kyle {% endcomment %}
             <img src="assets/img/staffs/kyle.jpg" alt="Kyle" class="rounded-circle mb-3" />
-            {% comment %} img {% endcomment%}
-
             <h4>Kyle Chan</h4>
             <p class="text-danger"><i class="fas fa-utensils"></i> Food Curator</p>
             <hr />
@@ -82,8 +80,8 @@
             <p><i class="fas fa-envelope-open"></i> kyle@foodagent.co</p>
           </div>
           <div class="col-md-4">
+            {% comment %} mark {% endcomment %}
             <img src="assets/img/staffs/mark.jpg" alt="Mark" class="rounded-circle mb-3" />
-            {% comment %} img {% endcomment%}
             <h4>Mark Lee</h4>
             <p class="text-danger">Dining Guide</p>
             <hr />
@@ -91,8 +89,8 @@
             <p><i class="fas fa-envelope-open"></i> mark@foodagent.co</p>
           </div>
           <div class="col-md-4">
+            {% comment %} jenny {% endcomment %}
             <img src="assets/img/staffs/jenny.jpg" alt="Jenny" class="rounded-circle mb-3" />
-            {% comment %} img {% endcomment%}
             <h4>Jenny Cheung</h4>
             <p class="text-danger">Restaurant Reviewer</p>
             <hr />
@@ -102,5 +100,4 @@
         </div>
       </div>
     </section>
-
-{% endblock %}
+    {% endblock %}

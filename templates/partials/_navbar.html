@@ -1,4 +1,4 @@
-<!-- Navbar -->
+    <!-- Navbar -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-danger sticky-top">
       <div class="container">
         <a class="navbar-brand" href={% url "pages:index" %}>
@@ -8,35 +8,27 @@
           <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-
           <ul class="navbar-nav">
-            <li {% if '/' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item mr-3" {%endif%}>
+            <li {% if '/' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item  mr-3" {% endif %}>
               <a class="nav-link" href={% url "pages:index" %}>Home</a>
             </li>
-
-            <li class="nav-item mr-3">
-              {% comment %} listing {% endcomment%}
-              <a class="nav-link" href="listings.html">Restaurants</a>
+            <li {% if '/listings/' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item  mr-3" {% endif %}>
+              <a class="nav-link" href={% url "listings:index" %}>Restaurants</a>
             </li>
-
-            <li {% if '/about' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item mr-3" {%endif%}>
+            <li {% if '/about' == request.path %} class="nav-item active mr-3" {% else %} class="nav-item  mr-3" {% endif %}>
               <a class="nav-link" href={% url "pages:about" %}>About</a>
             </li>
           </ul>
-
           <ul class="navbar-nav ml-auto">
-
             <li class="nav-item mr-3">
-              {% comment %} register {% endcomment%}
+              {% comment %} register {% endcomment %}
               <a class="nav-link" href="register.html"><i class="fas fa-user-plus"></i> Register</a>
             </li>
-
             <li class="nav-item">
-              {% comment %} login {% endcomment%}
+              {% comment %} login {% endcomment %}
               <a class="nav-link" href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
             </li>
           </ul>
-
         </div>
       </div>
     </nav>
