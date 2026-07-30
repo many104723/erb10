@@ -16,7 +16,7 @@ district_choices = {
     "Central & Western": "Central & Western",
     "Eastern": "Eastern",
     "Southern": "Southern",
-    "Wan Chai": "Wan Chaissss"
+    "Wan Chai": "Wan Chais"
 }
 
 category_choices = {
@@ -33,4 +33,10 @@ price_choices = {
     "Budget": "Budget",
     "Average": "Average",
     "Premium": "Premium"
+}
+
+position_choices = {
+    "Editor" : "Editor",
+    "Manager" : "Manager",
+    "Chief Writer" : "Chief Writer"
 }

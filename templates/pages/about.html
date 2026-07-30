@@ -65,39 +65,27 @@
       {% comment %} listings {% endcomment %}
       <a href="listings.html" class="btn btn-danger text-white btn-lg">View Featured Restaurants</a>
     </section>
+
+
     <!-- team -->
+     {% if staffs %}
     <section id="team" class="py-5">
       <div class="container">
         <h2 class="text-center">Our Food Team</h2>
         <div class="row text-center">
+        {% for staff in staffs %}
           <div class="col-md-4">
-            {% comment %} kyle {% endcomment %}
-            <img src="assets/img/staffs/kyle.jpg" alt="Kyle" class="rounded-circle mb-3" />
-            <h4>Kyle Chan</h4>
-            <p class="text-danger"><i class="fas fa-utensils"></i> Food Curator</p>
+            <img src={{staff.portrait.url}}  alt={{staff.name}} class="rounded-circle mb-3" />
+            <h4>{{staff.name | title }}</h4>
+            <p class="text-danger"><i class="fas fa-utensils"></i> {{staff.position}}</p>
             <hr />
-            <p><i class="fas fa-phone"></i> (852)-555-5555</p>
-            <p><i class="fas fa-envelope-open"></i> kyle@foodagent.co</p>
+            <p><i class="fas fa-phone"></i> {{staff.phone}}</p>
+            <p><i class="fas fa-envelope-open"></i> {{staff.email}}</p>
           </div>
-          <div class="col-md-4">
-            {% comment %} mark {% endcomment %}
-            <img src="assets/img/staffs/mark.jpg" alt="Mark" class="rounded-circle mb-3" />
-            <h4>Mark Lee</h4>
-            <p class="text-danger">Dining Guide</p>
-            <hr />
-            <p><i class="fas fa-phone"></i> (852)-444-4444</p>
-            <p><i class="fas fa-envelope-open"></i> mark@foodagent.co</p>
-          </div>
-          <div class="col-md-4">
-            {% comment %} jenny {% endcomment %}
-            <img src="assets/img/staffs/jenny.jpg" alt="Jenny" class="rounded-circle mb-3" />
-            <h4>Jenny Cheung</h4>
-            <p class="text-danger">Restaurant Reviewer</p>
-            <hr />
-            <p><i class="fas fa-phone"></i> (852)-333-3333</p>
-            <p><i class="fas fa-envelope-open"></i> jenny@foodagent.co</p>
-          </div>
+        {% endfor %}
         </div>
       </div>
     </section>
+    {% endif %}
+
     {% endblock %}

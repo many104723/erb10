@@ -1,5 +1,6 @@
 from django.shortcuts import render
-from listings.models import Listing
+from listings.models import Listing     #import database models ~
+from accounts.models import Staff       #import database models ~
 from django.utils import timezone
 from listings.choices import category_choices, district_choices , price_choices  # add list content on index's search
 
@@ -12,5 +13,8 @@ def index(request):
     return render(request,'pages/index.html', context)
 
 def about(request):
-    return render(request,'pages/about.html')
+    staffs = Staff.objects.order_by('-hire_date')[:3]       #take 3 staffs to about.html
+    context = {"staffs" : staffs}
+
+    return render(request,'pages/about.html',context)
 
