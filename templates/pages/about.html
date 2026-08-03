@@ -18,7 +18,6 @@
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
             <li class="breadcrumb-item">
-              {% comment %} index {% endcomment %}
               <a href={% url "pages:index" %} class="text-danger"><i class="fas fa-home"></i> Home</a>
             </li>
             <li class="breadcrumb-item active">About</li>
@@ -35,25 +34,31 @@
             <p class="lead mb-4">
               Food Agent brings together restaurant discovery, curated recommendations, and neighborhood favorites in one place.
             </p>
-            {% comment %} about {% endcomment %}
             <img src={% static "img/about.jpg" %} alt="Restaurant discovery" class="img-fluid mb-4" />
             <p class="mb-0">
               Whether you are looking for a casual bite, a fine dining experience, or a quick delivery option, Food Agent makes it easy to browse restaurants by district, cuisine, price, and availability.
             </p>
           </div>
-          <div class="col-md-4 mt-4 mt-md-0">
-            <div class="card shadow-sm">
-              {% comment %} kyle {% endcomment %}
-              <img class="card-img-top" src="assets/img/staffs/kyle.jpg" alt="Food curator" />
-              <div class="card-body">
-                <h5 class="card-title mb-2">Featured Curator</h5>
-                <h6 class="text-danger mb-3">Kyle Chan</h6>
-                <p class="card-text mb-0">
-                  Kyle explores the city’s newest restaurants and highlights the best food experiences for every occasion.
-                </p>
+
+         
+              <div class="col-md-4 mt-4 mt-md-0">
+              {%if features %}                                   <!-- take the data from view.py context -->
+                {% for feature in features %}                    <!-- using for loop when data is list -->
+                  <div class="card shadow-sm">
+                    <img class="card-img-top" src="{{feature.portrait.url}}" alt="Food curator" />
+                    <div class="card-body">
+                      <h5 class="card-title mb-2">Featured Curator</h5>
+                      <h6 class="text-danger mb-3">{{feature.name | title }}</h6>
+                      <p class="card-text mb-0">
+                        {{feature.bio}}
+                      </p>
+                    </div>
+                  </div>
+                  <br>
+                  {% endfor %}
+                {% endif %}
               </div>
-            </div>
-          </div>
+
         </div>
       </div>
     </section>

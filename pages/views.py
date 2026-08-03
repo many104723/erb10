@@ -14,7 +14,10 @@ def index(request):
 
 def about(request):
     staffs = Staff.objects.order_by('-hire_date')[:3]       #take 3 staffs to about.html
-    context = {"staffs" : staffs}
+    
+    features = Staff.objects.all().filter(is_promo=True)     #first take all data ,then filter or find data is_promo=True 
+
+    context = {"staffs" : staffs, "features" : features}   
 
     return render(request,'pages/about.html',context)
 

@@ -12,7 +12,7 @@
               <i class="fas fa-map-marker-alt"></i> {{listing.district}}
             </p>
           </div>
-        </div>
+        </div>you
       </div>
 </section>
     <!-- Breadcrumb -->
@@ -31,6 +31,9 @@
         </nav>
       </div>
     </section>
+    
+    {% include 'partials/_alert.html' %}
+    
     <!-- Listing -->
     <section id="listing" class="py-4">
       <div class="container">
@@ -225,8 +228,16 @@
             </button>
           </div>
           <div class="modal-body">
-            <form>
+            <form action="{%url 'contacts:contact'%}" method="POST">
+              {% csrf_token %}
               <div class="form-group">
+                <input type="hidden" name="listing_id" value="{{listing.id}}">
+                <input type="hidden" name="chef_email" value="{{listing.chef.email}}">     <!--foreign key listing and chef email -->
+                {%if user.is_authenticated%}                                              <!--if user have logged in  -->
+                  <input type="hidden" name="user_id" value="{{user.id}}">
+                {% else %}
+                  <input type="hidden" name="user_id" value="0">
+                {% endif %}
                 <label for="property_name" class="col-form-label"
                   >Restaurant:</label
                 >
@@ -234,13 +245,19 @@
                   type="text"
                   name="listing"
                   class="form-control"
-                  value="Sushi House"
-                  disabled
+                  value="{{listing.title | title}}"
+                  readonly
                 />
               </div>
               <div class="form-group">
                 <label for="name" class="col-form-label">Name:</label>
-                <input type="text" name="name" class="form-control" required />
+                <input type="text" name="name" class="form-control"  
+                {%if user.is_authenticated %}
+                  value="{{user.username}}" readonly
+                {% else %}
+                required
+                {% endif %} />
+               
               </div>
               <div class="form-group">
                 <label for="email" class="col-form-label">Email:</label>
@@ -270,4 +287,4 @@
         </div>
       </div>
     </div>
-{% endblock %}
+{% endblock %}stst
