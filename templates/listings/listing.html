@@ -162,12 +162,12 @@
                     <span class="float-right">{{listing.rating}}</span>
                   </li>
                   <li class="list-group-item text-secondary">
-                    <i class="fas fa-map-marker-alt"></i> District:
+                    <i class="fas fa-map-marker-alt"></i> Address:
                     <span class="float-right">{{listing.address}}</span>
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-calendar-alt"></i> Opening Hours:
-                    <span class="float-right">{{listing.opening_hours}} - 23:00</span>
+                    <span class="float-right">{{listing.opening_hours}} - {{listing.closings_hours}}</span>
                   </li>
                   <li class="list-group-item text-secondary">
                     <i class="fas fa-phone"></i> Contact:
@@ -180,6 +180,11 @@
             <div class="row mb-5">
               <div class="col-md-12">
                 <h3 class="mb-3">Description</h3>
+                {% if listing.room_type.all %}
+                  {% for room_tag in listing.room_type.all %}
+                    <span class="badge badge-success">{{room_tag.name | title}}</span>
+                  {% endfor %}
+                {% endif %}
                 <p>
                 {{listing.description}}
                 </p>
@@ -232,6 +237,7 @@
               {% csrf_token %}
               <div class="form-group">
                 <input type="hidden" name="listing_id" value="{{listing.id}}">
+                <input type="hidden" name="address" value="{{listing.address}}">
                 <input type="hidden" name="chef_email" value="{{listing.chef.email}}">     <!--foreign key listing and chef email -->
                 {%if user.is_authenticated%}                                              <!--if user have logged in  -->
                   <input type="hidden" name="user_id" value="{{user.id}}">

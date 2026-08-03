@@ -54,10 +54,10 @@
                 <tr>
                   <td>{{contact.listing_id}}</td>
                   <td>{{contact.listing | title}}</td>
-                  <td>District</td>
+                  <td>{{contact.address}}</td>
                   <td>
                       <a class="badge badge-success" href="{%url 'contacts:edit_contact' contact.id %}"> Edit</a>
-                      <button class="badge badge-danger" data-url="{%url 'contacts:delete_contact' contact.id %}" data-toggle="model" data-target="#deleteConfirmModal" data-id="{{contact.id}}" > Delete</button>
+                      <button class="badge badge-danger" data-url="{%url 'contacts:delete_contact' contact.id %}" data-toggle="modal" data-target="#deleteConfirmModal" data-id="{{contact.id}}" > Delete</button>
                   </td>
                   <td><a class="btn btn-outline-danger btn-sm" href="{%url 'listings:listing' contact.listing_id %}">View Restaurant</a></td>
                 </tr>
@@ -77,7 +77,7 @@
         <div class="modal-content">
           <div class="modal-header">
             <h5 class="modal-title" id="deleteModalLabel">Confirm Delete </h5>
-            <button class="close" type="button" data-dismiss="modal">&time;</button>
+            <button class="close" type="button" data-dismiss="modal">&times;</button>
           </div>
           <!--modal body-->
           <div class="modal-body">

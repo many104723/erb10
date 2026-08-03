@@ -1,6 +1,14 @@
 from django.db import models
 from chefs.models import Chef
 from .choices import category_choices, district_choices
+from datetime import time
+from taggit.managers import TaggableManager
+
+class Menu(models.Model):
+    food = models.CharField(max_length=200)
+
+    def __str__(self):
+        return self.food
 
 class Listing(models.Model):
     chef = models.ForeignKey(Chef, on_delete=models.DO_NOTHING)
@@ -9,12 +17,13 @@ class Listing(models.Model):
     district=models.CharField(max_length=50 , choices=district_choices.items(),default='')
     cuisine_choices=models.CharField(max_length=50 , choices=category_choices.items(),default='')     # cuisine_choices
     description=models.TextField(blank=True)
-    specialty=models.IntegerField()                     # specialty
-    room_type=models.CharField(max_length=50)
+    specialty=models.ManyToManyField(Menu,blank=True)                     # many to many relationship with menu
+    room_type=TaggableManager(verbose_name="Rooms",blank=True)
     has_wifi=models.BooleanField(default=True)          # has_wifi
     has_delivery=models.BooleanField(default=True)      # has_delivery
     rating=models.FloatField(default = 0.0)             # add default value
     opening_hours=models.TimeField()                    # opening_hours
+    closings_hours=models.TimeField(default=None,blank=True,null=True) 
     price=models.IntegerField()
     promo_badge_text = models.CharField(max_length=100, blank=True, null=True)
     accepts_reservations = models.BooleanField(default=False)
@@ -36,3 +45,6 @@ class Listing(models.Model):
 
     def __str__(self):
         return self.title
+
+    def tag_list(self):
+        return ', '.join([tag.name for tag in self.room_type.all()])

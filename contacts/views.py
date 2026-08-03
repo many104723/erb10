@@ -10,6 +10,7 @@ def contact(request):
         email = request.POST['email']
         chef_email = request.POST['chef_email']
         message = request.POST['message']
+        address = request.POST['address']
         listing_id = request.POST['listing_id']
         listing = request.POST['listing']
         phone = request.POST['phone']
@@ -22,7 +23,7 @@ def contact(request):
                 messages.error(request, 'You have already booked this restaurant')
                 return redirect('listings:listing',listing_id=listing_id)
             
-        contact = Contact(listing=listing , listing_id=listing_id, name=name ,email=email , chef_email=chef_email, message=message , phone=phone ,user_id=user_id)
+        contact = Contact(listing=listing , listing_id=listing_id, name=name ,email=email , chef_email=chef_email, message=message , phone=phone ,user_id=user_id ,address=address)
         contact.save()
 
         #send email
